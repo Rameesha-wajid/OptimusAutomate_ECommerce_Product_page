@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="row">
+
+<div class="col-lg-7">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h2>
+
+Shipping Address
+
+</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input
+class="form-control mb-3"
+name="fullname"
+placeholder="Full Name"
+required>
+
+<input
+class="form-control mb-3"
+type="email"
+name="email"
+placeholder="Email"
+required>
+
+<input
+class="form-control mb-3"
+name="phone"
+placeholder="Phone Number"
+required>
+
+<textarea
+class="form-control mb-3"
+name="address"
+placeholder="Address"
+required></textarea>
+
+<input
+class="form-control mb-3"
+name="city"
+placeholder="City"
+required>
+
+<button
+class="btn btn-success btn-lg w-100">
+
+Proceed To Stripe Payment
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-lg-5">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h3>
+
+Order Summary
+
+</h3>
+
+<hr>
+
+{% for item in items %}
+
+<div class="d-flex justify-content-between">
+
+<span>
+
+{{ item.product.name }}
+
+× {{ item.quantity }}
+
+</span>
+
+<strong>
+
+Rs {{ item.product.price }}
+
+</strong>
+
+</div>
+
+{% endfor %}
+
+<hr>
+
+<h3 class="text-success">
+
+Total
+
+Rs {{ total }}
+
+</h3>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

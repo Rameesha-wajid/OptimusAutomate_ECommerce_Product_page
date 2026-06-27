@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<div class="hero">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-7">
+
+            <h1 class="display-4 fw-bold">
+
+                Welcome to PrimeNest
+
+            </h1>
+
+            <p class="lead">
+
+                Shop all types of products at the best prices.
+
+            </p>
+
+            <a href="#products" class="btn btn-warning btn-lg">
+
+                Shop Now
+
+            </a>
+
+        </div>
+
+        <div class="col-md-5 text-center">
+
+            <i class="bi bi-bag-check-fill"
+               style="font-size:150px;"></i>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- CATEGORY SECTION -->
+
+<h3 class="mb-3">
+
+Featured Categories
+
+</h3>
+
+<div class="row mb-5">
+
+{% for category in categories %}
+
+<div class="col-md-3">
+
+<div class="card category-card shadow-sm text-center p-4">
+
+<h5>
+
+{{ category.name }}
+
+</h5>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="col">
+
+<div class="alert alert-info">
+
+No Categories Available
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+
+<!-- PRODUCTS -->
+
+<h2 id="products" class="mb-4">
+
+Latest Products
+
+</h2>
+
+<div class="row">
+
+{% for product in products %}
+
+<div class="col-lg-4 col-md-6 mb-4">
+
+<div class="card product-card h-100">
+
+{% if product.image %}
+
+<img
+src="{{ product.image.url }}"
+class="product-image card-img-top">
+
+{% else %}
+
+<img
+src="https://via.placeholder.com/300x220?text=No+Image"
+class="product-image card-img-top">
+
+{% endif %}
+
+<div class="card-body">
+
+<div class="d-flex justify-content-between">
+
+<h5>
+
+{{ product.name }}
+
+</h5>
+
+<i class="bi bi-heart text-danger"></i>
+
+</div>
+
+<p class="text-muted">
+
+{{ product.description|truncatewords:15 }}
+
+</p>
+
+<div class="mb-2">
+
+<span class="text-warning">
+
+★★★★★
+
+</span>
+
+<small>
+
+(4.8)
+
+</small>
+
+</div>
+
+<h4 class="text-success">
+
+Rs {{ product.price }}
+
+</h4>
+
+{% if product.stock > 0 %}
+
+<span class="badge bg-success">
+
+In Stock
+
+</span>
+
+{% else %}
+
+<span class="badge bg-danger">
+
+Out of Stock
+
+</span>
+
+{% endif %}
+
+</div>
+
+<div class="card-footer bg-white border-0">
+
+<a
+<div class="d-grid gap-2">
+
+<a
+href="/product/{{ product.id }}/"
+class="btn btn-outline-dark">
+
+View Details
+
+</a>
+
+<div class="d-grid gap-2">
+
+<a
+href="/product/{{ product.id }}/"
+class="btn btn-outline-dark">
+
+View Details
+
+</a>
+
+<a
+href="/add-to-cart/{{ product.id }}/"
+class="btn btn-primary">
+
+Add To Cart
+
+</a>
+
+</div>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<div class="col">
+
+<div class="alert alert-warning">
+
+No products found.
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
